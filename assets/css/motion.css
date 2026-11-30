@@ -1,0 +1,28 @@
+/* Scroll reveal. Only browsers that understand view timelines run this.
+   Content already on screen is at the end of the range, so it stays visible. */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-heading,
+    .element-gallery > .element-card,
+    .exercise-grid > .exercise-card,
+    .topic-grid > .topic-card,
+    .yinyang-concept > .yinyang-card {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}

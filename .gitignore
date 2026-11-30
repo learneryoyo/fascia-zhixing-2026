@@ -1,0 +1,31 @@
+# 纯静态站点：无依赖、无构建，任意 HTTP 服务器即可打开。
+
+# 编辑器和系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# 原始 PDF 页面截图（含版权内容，不进入版本库）
+.pdf-pages/
+
+# 资料目录整体不提交：含受版权保护的商业出版物 PDF 与上游原始素材，
+# 站点运行时并不引用它（assets/ 内是已核查授权的派生显示子集）。
+资料/
+
+# 日志
+*.log
+
+# 本地设计检查截图、报告和临时浏览器资料
+.taste-skill/
+
+# Pinned upstream downloads; the derived display subset and attribution ship in assets/.
+_reference/
+
+# 本地站点快照备份
+_backup/
+
+# 项目记忆与本地 agent 配置
+.workbuddy-ai/

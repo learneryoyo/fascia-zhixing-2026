@@ -1,0 +1,24 @@
+{
+  "title": "Muscles front and back.svg",
+  "creators": [
+    "OpenStax",
+    "Tomáš Kebert",
+    "umimeto.org"
+  ],
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg",
+  "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Muscles_front_and_back.svg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "retrievedAt": "2026-11-28",
+  "originalSha256": "56aae1c8068df6bcbbaec2faf074df82581d997afc5bd45912efc555b624e5f3",
+  "modifications": [
+    "Cropped anterior and posterior views into separate SVG files.",
+    "Removed editor-only XML metadata; retained original muscle artwork.",
+    "Added separate numbered teaching route overlays in the page; these are not part of the source anatomy illustration."
+  ],
+  "files": [
+    "muscles-front.svg",
+    "muscles-back.svg"
+  ],
+  "derivativeLicense": "CC BY-SA 4.0"
+}

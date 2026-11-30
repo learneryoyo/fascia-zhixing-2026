@@ -1,0 +1,296 @@
+/* =========================================================
+   Five-phase editorial layer
+   Only three jobs live here: the five-colour index, the
+   photographic element gallery, and their restrained motion.
+   Everything else belongs to tokens, components, pages or culture.
+   ========================================================= */
+
+.element-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- five-colour index (home hero) ---------- */
+
+.hero-color-index {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-color-index li + li {
+  border-left: 1px solid var(--hairline);
+}
+
+.hero-color-index a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 60px;
+  padding: 12px 14px;
+  transition: background var(--dur) var(--ease);
+}
+
+.hero-color-index a:hover {
+  background: var(--surface);
+}
+
+.hero-color-index__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.hero-color-index__name {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-color-index__theme {
+  flex-basis: 100%;
+  padding-left: 16px;
+  color: var(--faint);
+  font-size: 12.5px;
+}
+
+/* ---------- element gallery ---------- */
+
+.element-gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.element-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.element-card__copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 72px;
+  padding: 14px 16px;
+  border-top: 3px solid var(--element-accent);
+}
+
+.element-card__name {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.element-card__theme {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.element-card__copy > svg {
+  margin-left: auto;
+  color: var(--faint);
+}
+
+.element-card__frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.element-card__frame .element-photo {
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.element-card--jin .element-photo {
+  object-position: 35% 25%;
+}
+
+.element-card--tu .element-photo {
+  object-position: 50% 45%;
+}
+
+.element-card__line {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .element-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+
+  .element-card:hover .element-photo {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero__copy > .eyebrow,
+  .culture-hero__copy > .eyebrow {
+    animation: editorial-enter 520ms var(--ease) both;
+  }
+
+  .home-hero__title,
+  .culture-hero__copy > h1 {
+    animation: editorial-enter 520ms var(--ease) 60ms both;
+  }
+
+  .home-hero__lead,
+  .culture-hero__lead {
+    animation: editorial-enter 520ms var(--ease) 120ms both;
+  }
+
+  .home-hero__facts,
+  .culture-hero__meta {
+    animation: editorial-enter 520ms var(--ease) 180ms both;
+  }
+
+  .home-wuxing__panel,
+  .wuxing-panel {
+    animation: swap-in var(--dur) var(--ease) both;
+  }
+}
+
+@keyframes editorial-enter {
+  from {
+    opacity: 0.3;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__copy > .eyebrow,
+  .home-hero__title,
+  .home-hero__lead,
+  .home-hero__facts,
+  .culture-hero__copy > .eyebrow,
+  .culture-hero__copy > h1,
+  .culture-hero__lead,
+  .culture-hero__meta,
+  .home-wuxing__panel,
+  .wuxing-panel {
+    animation: none;
+  }
+
+  .element-card:hover,
+  .element-card:hover .element-photo {
+    transform: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .element-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .element-card__frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .element-card__copy {
+    min-height: 64px;
+    padding: 12px 14px;
+  }
+
+  .element-card__copy > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-color-index {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .hero-color-index::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-color-index li {
+    flex: 0 0 auto;
+    min-width: 164px;
+    scroll-snap-align: start;
+  }
+
+  .hero-color-index li + li {
+    border-left: 1px solid var(--hairline);
+  }
+
+  .hero-color-index a {
+    min-height: 56px;
+    padding: 10px 12px;
+  }
+
+  .element-gallery {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .element-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .element-card {
+    flex: 0 0 74%;
+    scroll-snap-align: start;
+  }
+
+  .element-card__frame {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 390px) {
+  .element-card {
+    flex-basis: 82%;
+  }
+
+  .hero-color-index li {
+    min-width: 150px;
+  }
+}

@@ -1,0 +1,113 @@
+:root {
+  color-scheme: light;
+
+  /* ---------- 表面：清爽三层底色 ---------- */
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-soft: #eff3f1;
+  --surface-sink: #e5ebe8;
+  --ink: #161d1b;
+  --ink-soft: #2e3835;
+  --muted: #4d5a55;
+  --faint: #596762;
+  --hairline: #e7ece9;
+
+  /* ---------- 青瓷：主操作色 ---------- */
+  --primary: #2c6b5f;
+  --primary-deep: #1f5248;
+  --primary-soft: #4b8377;
+  --primary-mid: #6b9c90;
+  --primary-line: #a9c6bd;
+  --tint: #eaf3f0;
+  --tint-deep: #d5e7e1;
+
+  /* ---------- 边框 ---------- */
+  --border: #dce2df;
+  --border-strong: #c2cdc8;
+
+  /* ---------- 火赤：文化重点 / 小面积印章 ---------- */
+  --warm: #a8483a;
+  --warm-soft: #f7e9e5;
+  --warm-ink: #8c352b;
+
+  /* ---------- 深石板青：工具舞台 / 深色章节 ---------- */
+  --stage: #1c2f38;
+  --stage-soft: #26414b;
+  --stage-ink: #f2f7f6;
+  --stage-line: #b9d0d8;
+
+  /* ---------- 状态语义：与五行色分离，始终配图标与文字 ---------- */
+  --danger: #b3261e;
+  --danger-soft: #fbeae8;
+  --success: #2f6b3d;
+  --success-soft: #e6f0e4;
+  --notice: #6d5a2c;
+  --notice-soft: #f4f1e8;
+
+  /* ---------- 五方正色（现代转译，仅作色标 / 细描边 / 标签） ----------
+     金的正色接近白，文字一律走 --wx-jin-ink。 */
+  --wx-mu: #4f7d4c;
+  --wx-mu-soft: #eaf0e6;
+  --wx-mu-line: #a3bc9d;
+  --wx-mu-ink: #35592f;
+  --wx-huo: #b0463a;
+  --wx-huo-soft: #f7e8e3;
+  --wx-huo-line: #d8a49b;
+  --wx-huo-ink: #8c352b;
+  --wx-tu: #98742b;
+  --wx-tu-soft: #f5eddb;
+  --wx-tu-line: #d3bb84;
+  --wx-tu-ink: #6f5420;
+  --wx-jin: #ece9df;
+  --wx-jin-soft: #f7f5ef;
+  --wx-jin-line: #c4bfb0;
+  --wx-jin-ink: #47443c;
+  --wx-shui: #2f4a5a;
+  --wx-shui-soft: #e8eef1;
+  --wx-shui-line: #94a9b5;
+  --wx-shui-ink: #1f3440;
+
+  /* ---------- 旧章节底变量保留但收敛为中性浅底 ---------- */
+  --ground-mu: #eff3ef;
+  --ground-huo: #f4efec;
+  --ground-tu: #f4f1e9;
+  --ground-shui: #eaf0f1;
+  --card-huo: #f2e3dc;
+  --card-tu: #f1e8d5;
+  --card-shui: #e3ecee;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "Songti SC", "STSong", "SimSun", "Noto Serif", Georgia, serif;
+  --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+
+  /* ---------- 尺寸 ---------- */
+  --header-h: 72px;
+  --tabbar-h: calc(62px + env(safe-area-inset-bottom, 0px));
+  --container: 1200px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 88px;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(22, 29, 27, 0.04), 0 4px 12px rgba(22, 29, 27, 0.04);
+  --shadow-md: 0 2px 6px rgba(22, 29, 27, 0.05), 0 16px 36px rgba(22, 29, 27, 0.07);
+  --shadow-stage: 0 24px 60px rgba(28, 47, 56, 0.2);
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 360ms;
+}

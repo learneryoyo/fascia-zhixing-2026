@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f6f7f5">
+    <meta name="description" content="筋膜知行自然摄影与 AI 动作参考图的来源、署名和生成说明。">
+    <title>图片来源与生成说明 · 筋膜知行</title>
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <style>
+      .credits-page { max-width: 960px; margin: auto; padding: clamp(32px, 4vw, 48px) var(--space-4) clamp(56px, 7vw, 88px); }
+      .credits-page h1 { margin: 24px 0 16px; }
+      .credits-page > p { color: var(--ink-soft); margin: 16px 0; font-size: 15px; line-height: 1.8; }
+      /* 长提交哈希与上游 URL 在窄屏必须能断行，否则 390px 下会横向溢出 */
+      .credits-page p, .credits-page li, .credits-page h2 { overflow-wrap: anywhere; }
+      .credits-page > p a { text-decoration: underline; text-underline-offset: 3px; color: var(--primary-deep); }
+      .photo-credits { list-style: none; margin: 32px 0; padding: 0; }
+      .photo-credits li { display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; padding: 24px 0; border-top: 1px solid var(--border); }
+      .photo-credits img { width: 160px; height: 120px; object-fit: cover; border-radius: var(--radius-sm); background: var(--surface-soft); }
+      .photo-credits h2 { font-size: 1.125rem; margin-bottom: 8px; }
+      .photo-credits p { margin: 4px 0; color: var(--muted); font-size: 14px; }
+      .photo-credits a { text-decoration: underline; text-underline-offset: 3px; color: var(--primary-deep); font-size: 14px; }
+      @media (max-width: 520px) { .photo-credits li { grid-template-columns: 96px 1fr; gap: 16px; } .photo-credits img { width: 96px; height: 120px; } .photo-credits a { display: inline-flex; align-items: center; min-height: 44px; } .credits-page > p a { position: relative; } .credits-page > p a::after { content: ""; position: absolute; inset: -12px -4px; } }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f6f7f5'/%3E%3Cg fill='%232c6b5f'%3E%3Crect x='8' y='10' width='16' height='2' rx='1'/%3E%3Crect x='14' y='15' width='10' height='2' rx='1'/%3E%3Crect x='10' y='20' width='13' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main class="credits-page">
+      <a class="inline-link" href="index.html">← 返回筋膜知行</a>
+      <h1>图片来源与生成说明</h1>
+      <section id="lines-anatomy">
+        <h2>十二条经线 · 人体肌肉解剖底图</h2>
+        <p>底图来自 <a href="https://commons.wikimedia.org/wiki/File:Muscles_front_and_back.svg" target="_blank" rel="noreferrer">Wikimedia Commons：Muscles front and back.svg</a>，作者署名为 OpenStax、Tomáš Kebert 与 umimeto.org，按 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> 使用。</p>
+        <p>本站将原图裁切为正面、背面两个本地 SVG，移除编辑器专用信息，保留原有肌肉绘图；另加经线走向、编号和中文位置说明。裁切图与经线标注图按 CC BY-SA 4.0 共享。原作者未审核或认可本站标注。</p>
+        <p>底图展示浅层肌肉。虚线表示侧方或深层路线的体表投影；经线为《解剖列车》的教学模型，图上的标注不代表实测筋膜边界、组织深度或病变位置。</p>
+        <p><a href="assets/img/anatomy/muscles-front.svg">正面底图</a> · <a href="assets/img/anatomy/muscles-back.svg">背面底图</a> · <a href="assets/img/anatomy/ATTRIBUTION.json">下载来源与修改记录</a> · <a href="lines.html">返回十二条经线</a>。来源与许可核对日期：2026 年 11 月 28 日。</p>
+      </section>
+      <section id="bodyvista">
+        <h2>首页三维人体 · BodyVista</h2>
+        <p>模型来自 <a href="https://github.com/FreedomIntelligence/BodyVista">FreedomIntelligence / BodyVista</a>（版本 166c94b5f80bf371cba0295467427ed8c14edddf），选取其 body-lab 已核查清单中的 460 个肌肉与肌腱表面；使用主图谱的静态显示几何，不含运动求解、力量数据或其他系统。</p>
+        <p>署名：Z-Anatomy — The open source atlas of anatomy — CC BY-SA 4.0；BodyParts3D, © The Database Center for Life Science, CC Attribution-Share Alike 2.1 Japan。BodyVista 代码 © 2026 FreedomAI，MIT。模型资源不适用 MIT。</p>
+        <p>本站将坐标转换为竖直 Y 轴、统一缩放，重新打包为本地数据并添加区域着色；此模型衍生资源按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 共享。高亮为本站学习区域分组，不代表模型中存在独立的区域边界，也不展示筋膜的完整层次。</p>
+        <p>首页英雄区的静态图（<code>assets/img/home-bodyvista-poster.webp</code>）是该模型在本地渲染后的截图，用作首屏与模型加载期间的占位；它与三维视图同源，同样按上述条款使用。</p>
+        <p><a href="assets/models/bodyvista/provenance.json">逐结构来源与修改记录</a> · <a href="assets/models/bodyvista/Z-Anatomy-License.txt">原始许可与署名</a> · <a href="assets/models/bodyvista/ASSET_ATTRIBUTION.md">上游子集核查记录</a> · <a href="assets/models/bodyvista/THIRD_PARTY_NOTICES.md">第三方资源说明</a>。仅用于结构学习，不用于临床诊断或治疗决策。核对日期：2026 年 11 月 27 日。</p>
+      </section>
+      <section>
+        <h2>AI 整体姿势参考</h2>
+        <p>九个练习均配有由内置 image_gen 工具生成的静态姿势参考图：坐姿轻点头、门框胸肌伸展、髋铰链、肩部绕环准备姿势、坐姿胸椎旋转、猫牛式中的猫式、靠墙天使的 W 形准备姿势、90/90 髋部坐姿、侧卧髋外展。图片采用虚构成年示范者，并非真人实拍，动作仍待专业审核。网站提供经过尺寸压缩的本地 WebP；生成提示词与原图保存在项目资料目录。宽幅背景用于适应不同屏幕下的裁切。</p>
+        <p>这些图用于观察整体姿势，未经过专业动作审核，也不是逐步教学。计时练习页保留与文字步骤配合的示意，避免将一张静态图当成所有步骤的演示。</p>
+      </section>
+      <p>网站选取自然景物作为五行主题的编辑意象。摄影作品按 <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash License</a> 使用，保存为本地 WebP，并提供适合手机的小图。</p>
+      <p>这些图片用于文化浏览与视觉设计，不作为人体结构或动作教学图，也不表示景物拍摄于中国。</p>
+      <ul class="photo-credits">
+        <li><img src="assets/img/wuxing-mu-600.webp" width="160" height="120" alt="阳光穿过青绿竹林" loading="lazy"><div><h2>木 · 竹影</h2><p>摄影：Buddy AN</p><a href="https://unsplash.com/photos/a-green-bamboo-forest-reaches-upward-EWBfe-GZySU" target="_blank" rel="noreferrer">查看原作品</a></div></li>
+        <li><img src="assets/img/wuxing-huo-600.webp" width="160" height="120" alt="山峦上空的朱红晚霞" loading="lazy"><div><h2>火 · 朱霞</h2><p>摄影：Studio Five eight</p><a href="https://unsplash.com/photos/mountain-silhouettes-under-red-cloudy-sky-OzRCmr8YOb0" target="_blank" rel="noreferrer">查看原作品</a></div></li>
+        <li><img src="assets/img/wuxing-tu-600.webp" width="160" height="120" alt="层叠的金黄梯田" loading="lazy"><div><h2>土 · 稼穑</h2><p>摄影：I P（ipraudz）</p><a href="https://unsplash.com/photos/rice-terraces-in-green-mountain-valley-4Ljd8WOo0a8" target="_blank" rel="noreferrer">查看原作品</a></div></li>
+        <li><img src="assets/img/wuxing-jin-600.webp" width="160" height="120" alt="河水中的温白石块" loading="lazy"><div><h2>金 · 白石</h2><p>摄影：- Kenny（kennyzhang29）</p><a href="https://unsplash.com/photos/white-rock-in-shallow-river-water-DyINc0KlDtQ" target="_blank" rel="noreferrer">查看原作品</a></div></li>
+        <li><img src="assets/img/wuxing-shui-600.webp" width="160" height="120" alt="玄蓝色水面的涟漪" loading="lazy"><div><h2>水 · 涟漪</h2><p>摄影：Alexey O</p><a href="https://unsplash.com/photos/dark-blue-water-with-gentle-ripples-SG6d3jYqx0U" target="_blank" rel="noreferrer">查看原作品</a></div></li>
+      </ul>
+      <p>来源与许可核对日期：2026 年 11 月 26 日。网页采用响应式裁切与尺寸压缩，未改变照片内容。</p>
+    </main>
+  </body>
+</html>

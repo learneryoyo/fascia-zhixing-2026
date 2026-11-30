@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img">
+  <title>示意图：筋会于节</title>
+  <desc>多条细线从不同方向汇聚到同一个环形节点，只表示“筋聚结在关节附近”，不表示人体路径。</desc>
+  <rect width="320" height="240" fill="none"/>
+  <g fill="none" stroke="#a9c6bd" stroke-width="1.6" stroke-linecap="round">
+    <path d="M18 34 C 74 62, 108 84, 138 106"/>
+    <path d="M160 14 C 160 46, 160 68, 160 90"/>
+    <path d="M302 40 C 246 64, 214 84, 182 106"/>
+    <path d="M14 208 C 70 182, 106 160, 138 138"/>
+    <path d="M160 230 C 160 196, 160 172, 160 152"/>
+    <path d="M306 200 C 250 178, 214 158, 182 138"/>
+  </g>
+  <g fill="none" stroke="#2c6b5f" stroke-width="1.6">
+    <circle cx="160" cy="120" r="27"/>
+    <circle cx="160" cy="120" r="14" fill="#eaf3f0"/>
+  </g>
+  <g fill="#2c6b5f">
+    <circle cx="160" cy="120" r="3.4"/>
+    <circle cx="18" cy="34" r="2.6" opacity="0.7"/>
+    <circle cx="160" cy="14" r="2.6" opacity="0.7"/>
+    <circle cx="302" cy="40" r="2.6" opacity="0.7"/>
+    <circle cx="14" cy="208" r="2.6" opacity="0.7"/>
+    <circle cx="160" cy="230" r="2.6" opacity="0.7"/>
+    <circle cx="306" cy="200" r="2.6" opacity="0.7"/>
+  </g>
+</svg>

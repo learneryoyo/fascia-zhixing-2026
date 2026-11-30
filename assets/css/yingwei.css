@@ -1,0 +1,343 @@
+/* yingwei —— 营卫三只钟与五十营换算器 */
+
+.yw-hero {
+  padding: clamp(28px, 4vw, 52px) 0 clamp(20px, 3vw, 34px);
+  border-bottom: 1px solid var(--hairline);
+  background:
+    radial-gradient(900px 340px at 86% -10%, rgba(47, 74, 90, 0.14), transparent 64%),
+    linear-gradient(180deg, var(--surface-soft), var(--bg));
+}
+
+.yw-hero h1 {
+  margin: 10px 0 14px;
+  font-size: clamp(30px, 4vw, 50px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.yw-hero__lead {
+  max-width: 52em;
+  margin: 0 0 18px;
+  font-size: clamp(14.5px, 1.2vw, 17px);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.yw-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.yw-clocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.yw-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.yw-clock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.yw-clock__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--primary-deep);
+}
+
+.yw-clock .mono {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.yw-clock h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.yw-clock p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.yw-clock dl {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.yw-clock dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+}
+
+.yw-clock dt {
+  color: var(--faint);
+}
+
+.yw-clock dd {
+  margin: 0;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.yw-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.yw-form {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.yw-form h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.yw-form > p {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.yw-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.yw-mode {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.yw-mode.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.yw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.yw-field label {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.yw-field input {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.yw-field input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.yw-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.yw-preset {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yw-preset:hover {
+  border-color: var(--primary-line);
+  background: var(--tint);
+}
+
+.yw-error {
+  margin: 10px 0 0;
+  color: var(--danger);
+  font-size: 12.5px;
+}
+
+.yw-result {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--stage);
+  color: var(--stage-ink);
+}
+
+.yw-result h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: var(--stage-ink);
+}
+
+.yw-result__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.yw-result__item {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.yw-result__item span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: rgba(242, 247, 246, 0.64);
+}
+
+.yw-result__item strong {
+  font-family: var(--font-mono);
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.yw-result__item small {
+  margin-left: 4px;
+  font-size: 11px;
+  color: rgba(242, 247, 246, 0.7);
+}
+
+.yw-result__note {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(242, 247, 246, 0.76);
+}
+
+.yw-boundary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.yw-boundary__card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.yw-boundary__card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.yw-boundary__card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.yw-source {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.yw-source p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.yw-fineprint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+@media (max-width: 900px) {
+  .yw-clocks,
+  .yw-calc,
+  .yw-boundary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .yw-result__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .yw-source {
+    flex-direction: column;
+  }
+}

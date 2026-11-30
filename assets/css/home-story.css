@@ -1,0 +1,323 @@
+/* =========================================================
+   Home —— 一屏一件事：真实模型 + 三个入口
+   只服务 index.html；体态细节、复测、误区、学习路径不在首页。
+   ========================================================= */
+
+/* ---------- hero ---------- */
+
+.home-hero {
+  padding: clamp(24px, 3.2vw, 44px) 0 clamp(34px, 4.4vw, 60px);
+  background: linear-gradient(180deg, #edf3f0 0%, rgba(246, 247, 245, 0) 72%);
+}
+
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+
+.home-hero__copy {
+  min-width: 0;
+  max-width: 34em;
+}
+
+.home-hero__title {
+  margin-top: 16px;
+  font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+
+.home-hero__lead {
+  margin-top: 18px;
+  max-width: 27em;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.home-hero__actions .btn svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.home-hero__actions .btn:hover svg {
+  transform: translateX(3px);
+}
+
+.home-hero__note {
+  margin-top: 20px;
+  color: var(--faint);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- hero stage：真实模型的深色舞台 ---------- */
+
+.home-hero__stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  padding: 14px 16px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--stage);
+  color: var(--stage-ink);
+  box-shadow: var(--shadow-stage);
+}
+
+.home-hero__stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--stage-line);
+  font-size: 12px;
+}
+
+.home-hero__stage-head .mono {
+  color: var(--primary-line);
+  font-size: 11.5px;
+}
+
+.home-hero__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--stage-line);
+  font-size: 12px;
+}
+
+.home-hero__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6fbfa8;
+  box-shadow: 0 0 0 3px rgba(111, 191, 168, 0.18);
+}
+
+/* 画布与海报共用同一个 4:5 盒子，换图时不会跳动 */
+.home-hero__map .body-map {
+  width: 100%;
+}
+
+.home-hero__map .body-map__stage {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.home-hero__map .body-map__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero__map .body-map__hint {
+  margin-top: 6px;
+  color: var(--stage-line);
+  opacity: 0.8;
+  font-size: 11.5px;
+}
+
+.home-hero__map .body-map__caption {
+  justify-content: center;
+  margin-top: 2px;
+  color: var(--stage-line);
+  font-size: 12px;
+}
+
+.home-hero__map .body-map__caption strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.home-hero__map .body-map__caption a {
+  color: var(--primary-line);
+  text-decoration: underline;
+  text-decoration-color: rgba(169, 198, 189, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.home-hero__map .body-map__caption a:hover {
+  color: var(--stage-ink);
+}
+
+.home-hero__stage-foot {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--stage-line);
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* ---------- 三个入口 ---------- */
+
+.home-doors {
+  padding-bottom: clamp(30px, 4vw, 52px);
+}
+
+.home-doors__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+}
+
+.home-door {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 26px 26px 24px;
+  border-left: 1px solid var(--border);
+  transition: background var(--dur) var(--ease);
+}
+
+.home-doors__grid > li:first-child .home-door {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.home-door:hover {
+  background: var(--surface);
+}
+
+.home-doors__grid > li:first-child .home-door:hover {
+  background: transparent;
+}
+
+.home-door h3 {
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+  letter-spacing: -0.02em;
+}
+
+.home-door p {
+  max-width: 24em;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.home-door__go {
+  margin-top: 14px;
+  color: var(--primary);
+  transition: transform var(--dur) var(--ease);
+}
+
+.home-door:hover .home-door__go {
+  transform: translateX(4px);
+}
+
+/* ---------- 页脚上方的小链接 ---------- */
+
+.home-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 0 clamp(38px, 4.6vw, 60px);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.home-more a {
+  padding: 4px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.home-more a:hover {
+  color: var(--primary);
+  border-color: currentColor;
+}
+
+.home-more span {
+  opacity: 0.45;
+}
+
+/* ---------- 窄屏 ---------- */
+
+@media (max-width: 1023px) {
+  .home-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .home-hero__copy {
+    max-width: none;
+  }
+
+  .home-hero__stage {
+    max-width: 520px;
+    justify-self: stretch;
+  }
+
+  .home-doors__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-door,
+  .home-doors__grid > li:first-child .home-door {
+    padding: 22px 0;
+    border-left: 0;
+    background: transparent;
+  }
+
+  .home-doors__grid > li + li .home-door {
+    border-top: 1px solid var(--border);
+  }
+
+  .home-door__go {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-hero {
+    padding-top: 18px;
+  }
+
+  .home-hero__title {
+    margin-top: 12px;
+  }
+
+  .home-hero__lead {
+    margin-top: 14px;
+    font-size: 15.5px;
+  }
+
+  .home-hero__actions .btn {
+    width: 100%;
+  }
+
+  .home-hero__stage {
+    padding: 12px 12px 10px;
+    border-radius: var(--radius);
+  }
+
+  .home-hero__stage-head .mono {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__actions .btn svg,
+  .home-door,
+  .home-door__go,
+  .home-more a {
+    transition: none;
+  }
+}
