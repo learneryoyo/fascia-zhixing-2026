@@ -159,7 +159,8 @@ const ASSET_BLOCKS = [
   {
     title: "未接入能力",
     body: `真实 AI 问答、视频示范、内容管理与专业审核流程均未接入。首页与身体探索页已接入三维肌肉模型子集，其他人体系统与运动求解未接入。
-      页面中对应位置明确标注“待授权 / 待接入”，不展示不可操作的假功能。`,
+      页面中对应位置明确标注“待授权 / 待接入”，不展示不可操作的假功能。
+      智能体与插件仅有扩展位设计，见第 06 节。`,
   },
 ];
 
@@ -209,10 +210,11 @@ function heroMarkup() {
   return `
     <div class="about-hero">
       <span class="eyebrow">ABOUT / 关于筋膜知行</span>
-      <h1>帮助普通用户理解身体，而不是制造确定感</h1>
+      <h1>给久坐学习的大学生：看懂体态，动一动，再核对</h1>
       <p>
-        筋膜知行是一个可运行的前端演示原型，副标题为「身体知识与东方动养」。它通过人体结构、筋膜知识与传统导引，
-        帮助用户了解身体、找到适合日常的活动方式。名称仅用于原型，尚未完成品牌名称核查。
+        筋膜知行是面向久坐学习大学生的体态自查与微活动工具，副标题为「校园久坐学习伴侣」。
+        这个可运行的静态网站通过三维人体、研究依据与传统导引，连接点部位、读证据和 30 秒前后对照。
+        名称仅用于原型，尚未完成品牌名称核查。
       </p>
       <div class="about-hero__meta">
         ${ReviewBadge()}
@@ -221,10 +223,33 @@ function heroMarkup() {
     </div>`;
 }
 
+function competitionMarkup() {
+  return `
+    <section class="about-section" id="competition">
+      ${sectionHead("00 / THEME", "竞赛主题：校园久坐学习工具")}
+      <div class="reference-grid">
+        <div class="reference-card">
+          <h3>学习</h3>
+          <p>自习、上课、刷题时的颈肩与腰髋：点模型部位，看体态说明，再做微活动。</p>
+        </div>
+        <div class="reference-card">
+          <h3>科研（证据素养）</h3>
+          <p>读文献、写论文时练习核对证据：看人群、定义、局限与来源，区分研究发现和作者理论。本站不提供实验室科研工具，也不声称科研方法创新。</p>
+        </div>
+        <div class="reference-card">
+          <h3>校园生活</h3>
+          <p>宿舍、图书馆、通勤中的活动间隙，以及校园版五禽戏、八段锦的版本与教学入口。</p>
+        </div>
+      </div>
+      <p class="about-section__lead">可演示任务流：首页 → 体态地图 → 30 秒复测 → 计划 → 跟练 → 记录。</p>
+      <p>演示内容，待专业审核；不诊断，不打分，不承诺疗效。</p>
+    </section>`;
+}
+
 function cultureMarkup() {
   return `
     <section class="about-section" id="culture">
-      ${sectionHead("00 / CULTURE", "文化表达的处理方式")}
+      ${sectionHead("CULTURE", "文化表达的处理方式")}
       <p class="about-section__lead">
         阴阳、五行、四时与导引进入导航、内容、图示与阅读体验，不是在一个绿色网站上贴一个太极图。
         以下四条是本项目的硬性约束。
@@ -338,13 +363,31 @@ function cmsMarkup() {
     </section>`;
 }
 
+function extensionMarkup() {
+  return `
+    <section class="about-section" id="extension">
+      ${sectionHead("06 / EXTENSION", "智能体与插件扩展位（规划，未实现）")}
+      ${grid([
+        {
+          title: "智能体：带来源约束的问答",
+          body: "askKnowledge() 当前只对本地预置问答做关键词匹配，返回 matched / entry / confidence / suggestions / message；confidence 是匹配分数，不是医学可信度。未来可替换为带来源约束的检索式问答，保留接口形态，缺少证据时回答“证据不足”，不诊断、不判断病因。",
+        },
+        {
+          title: "插件：学习间隙提醒",
+          body: "export.js 已能导出活动记录 JSON / CSV。另规划学习间隙提醒浏览器插件，只做定时提示与跳转到计划页；计划数据由网站从本地存储中主动提供最小必要信息，数据桥接尚未实现。不采集浏览内容，不读取页面数据。",
+        },
+      ])}
+      <p>智能体与浏览器插件两项均未接入，目前仅有扩展位设计，不展示不可操作的假功能。</p>
+    </section>`;
+}
+
 function endMarkup() {
   return `
     <section class="about-section about-section--last">
       <div class="about-end">
         <div>
           <h2>开始体验完整任务流</h2>
-          <p>从首页进入身体探索，选择结构、阅读文章、查看练习、生成计划、跟练并记录。</p>
+          <p>从首页进入体态地图，点部位、读证据、做复测，再生成计划并记录。</p>
         </div>
         <div class="about-end__actions">
           <a class="btn btn--primary" href="index.html">
@@ -359,18 +402,20 @@ function endMarkup() {
 
 function mount() {
   startPage("about");
-  setTitle("关于产品");
+  setTitle("关于校园久坐学习工具");
 
   document.getElementById("main").innerHTML = `
     <div class="page about-page">
       <div class="container">
         ${heroMarkup()}
+        ${competitionMarkup()}
         ${cultureMarkup()}
         ${methodMarkup()}
         ${sourcesMarkup()}
         ${privacyMarkup()}
         ${assetsMarkup()}
         ${cmsMarkup()}
+        ${extensionMarkup()}
         ${endMarkup()}
       </div>
     </div>`;

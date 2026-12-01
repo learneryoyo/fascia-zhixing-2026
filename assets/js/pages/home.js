@@ -23,24 +23,24 @@
 
   const DOORS = [
     {
-      href: "posture.html",
-      title: "久坐体态地图",
-      text: "点身体上的部位，看现状、研究与筋膜联动。",
-    },
-    {
-      href: "explore.html",
-      title: "身体探索",
-      text: "按部位查看肌肉、结构与相关练习。",
+      href: "posture.html?scene=screen",
+      title: "学习间隙",
+      text: "自习、上课、刷题时的颈肩与腰髋。",
     },
     {
       href: "library.html",
-      title: "筋膜科普",
-      text: "文章与说法核查，每条都标出来源与边界。",
+      title: "读懂证据",
+      text: "文献与说法核查，每个数字标出人群、定义与来源。",
+    },
+    {
+      href: "culture-daoyin.html",
+      title: "校园生活",
+      text: "宿舍、图书馆、通勤，以及校园版功法。",
     },
   ];
 
   const MORE_LINKS = [
-    { href: "culture.html", label: "东方动养" },
+    { href: "explore.html", label: "身体探索" },
     { href: "exercises.html", label: "练习中心" },
     { href: "plan.html", label: "我的计划" },
   ];
@@ -50,10 +50,10 @@
       <section class="home-hero">
         <div class="container home-hero__grid">
           <div class="home-hero__copy">
-            <p class="eyebrow">久坐 · 体态 · 筋膜</p>
-            <h1 class="home-hero__title">久坐之后，<br />你的身体哪里在变？</h1>
+            <p class="eyebrow">校园久坐学习伴侣</p>
+            <h1 class="home-hero__title">每天坐几小时学习，你的肩颈和腰髋在承受什么？</h1>
             <p class="home-hero__lead">
-              用研究数据和筋膜联动，看懂久坐体态。点身体上的部位，看它有多常见、研究怎么说，再顺手做一次 30 秒复测。
+              为久坐学习的大学生做的体态自查工具。点三维人体上的部位，看研究怎么说、筋膜怎么联动，再做一次 30 秒前后对照。
             </p>
             <div class="home-hero__actions">
               <a class="btn btn--primary btn--lg" href="posture.html">
