@@ -64,13 +64,13 @@
       .join("");
   }
 
-  function resultMarkup(state) {
+  function resultMarkup(state, subject) {
     if (!state.after) {
       return `<p class="retest__result" data-retest-result aria-live="polite">选一个复测感受。页面只做记录，不判断病因。</p>`;
     }
-    return `<p class="retest__result retest__result--${attr(state.after)}" data-retest-result aria-live="polite">${esc(
-      RESULT_COPY[state.after] || RESULT_COPY.same,
-    )}</p>`;
+    const canContinue = state.after === "easier" || state.after === "same";
+    return `<div data-retest-result aria-live="polite"><p class="retest__result">${esc(RESULT_COPY[state.after] || RESULT_COPY.same)}</p>
+      ${canContinue ? `<a class="btn btn--primary" href="practice.html?quick=1&minutes=3&region=${attr(subject.regionId)}">用这个部位开始课间活动</a><p>进入后显示完整动作实际时长，并逐项筛查。复测结果未保存。</p>` : `<p>出现麻木、无力、眩晕、胸痛或症状持续加重时，请停止并寻求专业建议。</p>`}</div>`;
   }
 
   function retestMarkup(subject, state) {
@@ -139,7 +139,7 @@
               <div class="retest__choices" role="group" aria-label="复测后的感受">
                 ${choiceButtons(retestAfter, "after", state.after)}
               </div>
-              ${resultMarkup(state)}
+              ${resultMarkup(state, subject)}
             </div>
           </div>
         </div>
@@ -229,7 +229,7 @@
         });
         if (group === "after") {
           const result = root.querySelector("[data-retest-result]");
-          if (result) result.outerHTML = resultMarkup(state);
+          if (result) result.outerHTML = resultMarkup(state, current);
         }
         onStateChange?.(state);
         return;

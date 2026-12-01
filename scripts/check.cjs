@@ -303,3 +303,10 @@ assert.equal(packed.totalSeconds, 60, 'stop instead of truncating or skipping an
 assert.equal(packed.exercises.length, 1);
 assert.equal(quick.buildQuickSession(1, 'hip', mock.slice(1,2)).exceedsTarget, true);
 console.log('PASS: quick session duration, whole actions and empty state.');
+
+for (const after of ['easier', 'same', 'harder']) {
+  const result = context.__M['components/retest'].retestMarkup({regionId:'hip'}, {after,remaining:0,phase:'finished'});
+  assert.equal(result.includes('practice.html?quick=1'), after !== 'harder');
+  if(after !== 'harder') assert.ok(result.includes('region=hip'));
+}
+console.log('PASS: retest continuation and stop branches.');
