@@ -310,3 +310,14 @@ for (const after of ['easier', 'same', 'harder']) {
   if(after !== 'harder') assert.ok(result.includes('region=hip'));
 }
 console.log('PASS: retest continuation and stop branches.');
+
+load('assets/js/services/reminder.js');
+let clock = 1000, fired = 0, permissionCalls = 0, callback = null;
+const reminder = context.__M['services/reminder'].createReminder({settings:storage.reminderSettings,now:()=>clock,schedule:fn=>{callback=fn;return 1;},cancel:()=>{callback=null;},notify:()=>fired++,requestPermission:()=>permissionCalls++});
+reminder.check(); assert.equal(permissionCalls,0);
+reminder.enable(30); assert.equal(permissionCalls,1);
+clock += 4*60*60000; reminder.check(); assert.equal(fired,1);
+reminder.check(); assert.equal(fired,1,'no backlog burst');
+reminder.disable(); assert.equal(storage.reminderSettings.get().nextAt,null);
+clock += 99999999; reminder.check(); assert.equal(fired,1); assert.equal(callback,null);
+console.log('PASS: reminder permission, catch-up once and disable.');

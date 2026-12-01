@@ -4,6 +4,7 @@
 const STORAGE_VERSION = 1;
 const STORAGE_PREFIX = "faszhi:v1:";
 const KEYS = {
+  reminder: `${STORAGE_PREFIX}reminder`,
   bookmarks: `${STORAGE_PREFIX}bookmarks`,
   plan: `${STORAGE_PREFIX}plan`,
   records: `${STORAGE_PREFIX}records`,
@@ -105,6 +106,12 @@ const isRecord = (value) => {
   return typeof v.id === "string" && typeof v.sessionId === "string" && typeof v.programId === "string" && typeof v.startedAt === "string" && typeof v.endedAt === "string" && isStatus(v.status) && isFeeling(v.feeling) && typeof v.activeSeconds === "number" && isRetest(v.retest);
 };
 const isRecordList = (value) => Array.isArray(value) && value.every(isRecord);
+const reminderSettings = {
+  get() { return readEnvelope(KEYS.reminder, { enabled: false, interval: 45, nextAt: null }, v =>
+    v && typeof v.enabled === "boolean" && [30,45,60].includes(v.interval) &&
+    (v.enabled ? Number.isFinite(v.nextAt) && v.nextAt > 0 : v.nextAt === null)); },
+  save(value) { writeEnvelope(KEYS.reminder, { enabled: value.enabled, interval: value.interval, nextAt: value.enabled ? value.nextAt : null }); }
+};
 const EMPTY_BOOKMARKS = { articleIds: [], exerciseIds: [] };
 const bookmarkService = {
   get() {
@@ -254,5 +261,5 @@ const clearAllUserData = () => {
 const storageRecoveryHint = () => "\u672C\u5730\u6570\u636E\u5E26\u7248\u672C\u53F7\uFF1B\u5982\u679C\u67D0\u6761\u8BB0\u5F55\u635F\u574F\uFF0C\u7CFB\u7EDF\u4F1A\u8DF3\u8FC7\u5B83\u5E76\u4FDD\u7559\u5176\u4ED6\u53EF\u7528\u6570\u636E\u3002";
 const __testing = { readEnvelope, memoryStorage };
 
-  __M["services/storage"] = { KEYS, STORAGE_PREFIX, STORAGE_VERSION, __testing, bookmarkService, clearAllUserData, getStorage, pendingExerciseService, planService, preferencesService, recordService, storageRecoveryHint, subscribeStorage, viewedService };
+  __M["services/storage"] = { KEYS, STORAGE_PREFIX, STORAGE_VERSION, reminderSettings, __testing, bookmarkService, clearAllUserData, getStorage, pendingExerciseService, planService, preferencesService, recordService, storageRecoveryHint, subscribeStorage, viewedService };
 })();
