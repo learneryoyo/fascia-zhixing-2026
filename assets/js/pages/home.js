@@ -40,6 +40,7 @@
   ];
 
   const MORE_LINKS = [
+    { href: "comic.html", label: "漫画入门" },
     { href: "explore.html", label: "身体探索" },
     { href: "exercises.html", label: "练习中心" },
     { href: "plan.html", label: "我的计划" },
