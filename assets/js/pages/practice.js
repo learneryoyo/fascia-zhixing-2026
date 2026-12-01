@@ -48,6 +48,10 @@ const state = {
   saved: false,
 };
 
+let quick = false;
+let screening = {};
+let screened = false;
+let quickSeconds = 0;
 let program = null;
 let allSteps = [];
 let programExercises = [];
@@ -112,8 +116,8 @@ function errorMarkup() {
         ${EmptyState({
           icon: "AlertCircle",
           title: "无法加载这个跟练会话",
-          description: "会话参数无效，或课程数据已变化。请回到我的计划重新开始。",
-          action: `<a class="btn btn--primary" href="plan.html">${icon("ArrowLeft", 16)}返回我的计划</a>`,
+          description: quick ? "没有符合条件的无器械活动，请回首页改选部位。" : "会话参数无效，或课程数据已变化。请回到我的计划重新开始。",
+          action: `<a class="btn btn--primary" href="index.html#quick">${icon("ArrowLeft", 16)}返回选择</a>`,
         })}
       </div>
     </div>`;
@@ -386,9 +390,20 @@ function mainMarkup() {
 /* ------------------------------------------------------------------ render */
 
 function mount() {
-  sessionId = new URLSearchParams(window.location.search).get("id") || "";
+  const params = new URLSearchParams(window.location.search);
+  quick = params.get("quick") === "1";
+  sessionId = params.get("id") || "";
   const programId = sessionId.split("__")[0];
   program = programById(programId);
+  if (quick) {
+    const { buildQuickSession, regions } = __M["services/quickSession"];
+    const region = params.get("region") || "shoulder-neck";
+    const session = buildQuickSession(params.get("minutes") || 3, region);
+    quickSeconds = session.totalSeconds;
+    sessionId = `quick__${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    program = session.exercises.length ? { id: `quick-${region}`, title: `${regions[region]}课间活动`, regionIds: [region], exerciseIds: session.exercises.map(e => e.id) } : null;
+    screening = Object.fromEntries(__M["services/safety"].screeningQuestions.map(q => [q.id, null]));
+  }
   alreadyRecorded = sessionId ? recordService.hasSession(sessionId) : false;
 
   programExercises = program
@@ -421,6 +436,27 @@ function mount() {
   }
 
   function render() {
+    if (quick && !screened) {
+      const { screeningQuestions, evaluateSafety } = __M["services/safety"];
+      const complete = screeningQuestions.every(q => screening[q.id] !== null);
+      const result = evaluateSafety(screening);
+      main.innerHTML = `<section class="container page"><h1>${esc(program.title)}</h1>
+        <p>完整步骤时长：${__M["services/quickSession"].durationLabel(quickSeconds)}。不截断动作；不写入我的计划。</p>
+        ${ReviewBadge()}<h2>开始前逐项确认</h2><p>筛查答案仅用于当前会话，不保存。未回答的项目不能跳过。</p>
+        ${screeningQuestions.map(q => `<fieldset class="screening-item"><legend>${esc(q.label)}</legend><p>${esc(q.help)}</p>
+          ${[true, false].map(value => `<label><input type="radio" name="${q.id}" data-quick-screen="${q.id}" value="${value}" ${screening[q.id] === value ? "checked" : ""}>${value ? "是" : "否"}</label>`).join(" ")}</fieldset>`).join("")}
+        <div role="status">${result.level === "halt" ? `<h2>${esc(result.title)}</h2><p>${esc(result.message)}</p><p>${esc(result.action)}</p>` : complete ? `<p>${esc(result.message)}</p>` : "请完成全部筛查。"}</div>
+        ${result.level !== "halt" ? `<button class="btn btn--primary" data-quick-begin ${complete ? "" : "disabled"}>开始本次活动</button>` : ""}
+        <a class="btn btn--secondary" href="index.html#quick">返回选择</a></section>`;
+      main.querySelectorAll("[data-quick-screen]").forEach(input => input.addEventListener("change", () => {
+        screening[input.dataset.quickScreen] = input.value === "true"; render();
+      }));
+      main.querySelector("[data-quick-begin]")?.addEventListener("click", () => {
+        if (!complete || evaluateSafety(screening).level !== "ok") return;
+        screened = true; begin();
+      });
+      return;
+    }
     if (state.phase === "saved") {
       main.innerHTML = savedMarkup();
       bindFeedback();
@@ -470,6 +506,7 @@ function mount() {
   }
 
   function begin() {
+    if (quick && !screened) return;
     const timestamp = Date.now();
     state.now = timestamp;
     if (state.timer.status === "idle") {
@@ -550,6 +587,7 @@ function mount() {
     const metric = currentMetric();
     const record = {
       id: sessionId,
+      source: quick ? "quick" : "plan",
       sessionId,
       programId: program.id,
       programTitle: program.title,

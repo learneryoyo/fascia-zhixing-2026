@@ -292,3 +292,14 @@ console.log('PASS: JS syntax, single-paint home page, body-part navigation, keyb
 console.log('PASS: five independent HTML bootstraps and selected-element photograph updates.');
 console.log('PASS: jingjin data integrity, classic locator format, banned operation wording, viewed-posture storage and timer.');
 console.log('DOM stub only: browser layout, touch and animation feel still require visual verification.');
+
+const quick = context.__M['services/quickSession'];
+assert.equal(quick.buildQuickSession(1, 'shoulder-neck').totalSeconds, 195);
+assert.equal(quick.buildQuickSession(5, 'hip').totalSeconds, 450);
+assert.equal(quick.buildQuickSession(3, 'missing').exercises.length, 0);
+const mock = [60, 90, 20].map((n,i)=>({id:String(i),regionIds:['hip'],equipment:['无器械'],steps:[{seconds:n}]}));
+const packed = quick.buildQuickSession(2, 'hip', mock);
+assert.equal(packed.totalSeconds, 60, 'stop instead of truncating or skipping an oversized action');
+assert.equal(packed.exercises.length, 1);
+assert.equal(quick.buildQuickSession(1, 'hip', mock.slice(1,2)).exceedsTarget, true);
+console.log('PASS: quick session duration, whole actions and empty state.');

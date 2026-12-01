@@ -106,6 +106,17 @@
       </section>`;
   }
 
+  function quickMarkup() {
+    const { buildQuickSession, durationLabel, regions } = __M["services/quickSession"];
+    return `<section class="container section" id="quick"><h2>现在就动一下</h2>
+      <p>按完整动作的实际时长选择，进入后逐项完成筛查。不需要先建立计划。</p>
+      <div class="home-doors__grid">${Object.entries(regions).map(([id, name]) => {
+        const session = buildQuickSession(3, id);
+        return `<div><h3>${name}</h3><p>${durationLabel(session.totalSeconds)} · 无器械</p>
+          <a class="btn btn--secondary" href="practice.html?quick=1&minutes=3&region=${id}">选择${name}活动</a></div>`;
+      }).join("")}</div><p class="muted">演示内容，待专业审核；时长不含筛查与填写感受。</p></section>`;
+  }
+
   function moreMarkup() {
     return `
       <nav class="home-more container" aria-label="更多入口">
@@ -122,7 +133,7 @@
     startPage("home");
 
     const main = document.getElementById("main");
-    main.innerHTML = heroMarkup() + doorsMarkup() + moreMarkup();
+    main.innerHTML = heroMarkup() + doorsMarkup() + quickMarkup() + moreMarkup();
 
     const host = main.querySelector("[data-home-map]");
 
