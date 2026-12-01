@@ -16,6 +16,31 @@
  * would be a fabrication, not a summary.
  */
 
+function weekSummary(records, today = new Date()) {
+  const start = new Date(today); start.setHours(0,0,0,0);
+  start.setDate(start.getDate() - (start.getDay() + 6) % 7);
+  const end = addDays(start, 7);
+  const items = records.filter(r => { const t = new Date(r.endedAt); return t >= start && t < end; });
+  const feelings = { better: 0, same: 0, worse: 0, unsure: 0 };
+  const statuses = { completed: 0, ended_early: 0, skipped: 0 };
+  let seconds = 0;
+  for (const r of items) {
+    if (Object.hasOwn(feelings, r.feeling)) feelings[r.feeling]++;
+    if (Object.hasOwn(statuses, r.status)) statuses[r.status]++;
+    if (Number.isFinite(r.activeSeconds) && r.activeSeconds > 0) seconds += r.activeSeconds;
+  }
+  return { start, end, count: items.length, seconds, feelings, statuses, quick: items.filter(r => r.source === "quick").length };
+}
+function weekMarkup(records) {
+  const week = weekSummary(records);
+  return `<section class="progress-chart" data-week-review><h2>本周回顾</h2>
+    <p>${esc(formatDate(week.start))} — ${esc(formatDate(addDays(week.end, -1)))} · 仅反映你自己的本地记录</p>
+    ${week.count ? `<p>活动 ${week.count} 次 · 总活动 ${(week.seconds / 60).toFixed(1)} 分钟（${week.seconds} 秒） · 其中课间速动 ${week.quick} 次</p>
+      <h3>感受分布</h3><p>${Object.entries(week.feelings).map(([key,n]) => `${feelingText[key]} ${n} 次`).join(" · ")}</p>
+      <h3>完成状态</h3><p>${Object.entries(week.statuses).map(([key,n]) => `${statusText[key]} ${n} 次`).join(" · ")}</p>` : `<p>本周还没有保存的活动记录。</p><a href="index.html#quick">查看课间活动</a>`}
+    <p>单次前后感受变化不证明疗效；感受分布也不代表疗效。</p></section>`;
+}
+
 const RANGE_OPTIONS = [
   { value: "all", label: "全部" },
   { value: "7", label: "近 7 天" },
@@ -263,6 +288,7 @@ function render() {
         </div>
 
         ${messageMarkup()}
+        ${weekMarkup(records)}
         ${toolbarMarkup(records)}
         ${bodyMarkup(records)}
       </div>
@@ -363,5 +389,5 @@ function mount() {
 
 mount();
 
-  __M["pages/progress"] = {};
+  __M["pages/progress"] = { weekSummary };
 })();

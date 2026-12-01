@@ -321,3 +321,16 @@ reminder.check(); assert.equal(fired,1,'no backlog burst');
 reminder.disable(); assert.equal(storage.reminderSettings.get().nextAt,null);
 clock += 99999999; reminder.check(); assert.equal(fired,1); assert.equal(callback,null);
 console.log('PASS: reminder permission, catch-up once and disable.');
+
+load('assets/js/services/date.js'); load('assets/js/services/export.js'); load('assets/js/components/dialogs.js');
+load('assets/js/pages/progress.js');
+const summarize = context.__M['pages/progress'].weekSummary;
+const sample = (endedAt,activeSeconds=30) => ({endedAt,activeSeconds,feeling:'same',status:'ended_early',source:'quick'});
+const sunday = new Date(2026,10,29,23,59,59), monday = new Date(2026,10,30,0,0,0);
+const rows = [sample(sunday.toISOString()),sample(monday.toISOString(),90),sample('invalid')];
+assert.equal(summarize(rows,sunday).count,1);
+const week = summarize(rows,monday);
+assert.equal(week.count,1); assert.equal(week.seconds,90); assert.equal(week.quick,1);
+assert.equal(week.feelings.same,1); assert.equal(week.statuses.ended_early,1);
+assert.equal(summarize([],monday).count,0);
+console.log('PASS: local Monday/Sunday boundaries and weekly counts.');
