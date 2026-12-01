@@ -435,13 +435,14 @@
     { id: "手三阴", label: "手三阴", note: "起于手指内侧，行于上肢内侧，入腋、胸。" },
   ];
 
+  // 这六个字是同一句话被拆开的次序，每一项都是半句，不加句号。
   const jingjinTemplate = [
-    { step: "起", text: "起于四肢指爪之间。" },
-    { step: "盛", text: "盛于辅骨。" },
-    { step: "结", text: "结于肘腕，系于膝关。" },
-    { step: "联", text: "联于肌肉。" },
-    { step: "上", text: "上于颈项。" },
-    { step: "终", text: "终于头面。" },
+    { step: "起", text: "起于四肢指爪之间" },
+    { step: "盛", text: "盛于辅骨" },
+    { step: "结", text: "结于肘腕，系于膝关" },
+    { step: "联", text: "联于肌肉" },
+    { step: "上", text: "上于颈项" },
+    { step: "终", text: "终于头面" },
   ];
 
   const jingjinById = (id) => jingjinLines.find((line) => line.id === id);
