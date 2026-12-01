@@ -2,7 +2,6 @@
 (function () {
   function createReminder({ settings, now = () => Date.now(), schedule = (fn, ms) => setTimeout(fn, ms), cancel = id => clearTimeout(id), notify = () => {}, requestPermission = () => {}, changed = () => {} }) {
     let timer = null;
-    let generation = 0;
     const clear = () => { if (timer !== null) cancel(timer); timer = null; };
     function check() {
       clear();
@@ -17,14 +16,12 @@
     }
     function enable(interval) {
       if (![30,45,60].includes(interval)) return;
-      generation++;
       settings.save({ enabled: true, interval, nextAt: now() + interval * 60000 });
       // Invoked synchronously from the user's click; denial never disables in-page reminders.
       try { Promise.resolve(requestPermission()).catch(() => {}).then(changed); } catch (_) { changed(); }
       check(); changed();
     }
     function disable() {
-      generation++;
       clear();
       settings.save({ enabled: false, interval: settings.get().interval, nextAt: null });
       changed();

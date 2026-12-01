@@ -440,16 +440,19 @@ function mount() {
       const { screeningQuestions, evaluateSafety } = __M["services/safety"];
       const complete = screeningQuestions.every(q => screening[q.id] !== null);
       const result = evaluateSafety(screening);
-      main.innerHTML = `<section class="container page"><h1>${esc(program.title)}</h1>
+      main.innerHTML = `<section class="container page quick-screen"><h1>${esc(program.title)}</h1>
         <p>完整步骤时长：${__M["services/quickSession"].durationLabel(quickSeconds)}。不截断动作；不写入我的计划。</p>
         ${ReviewBadge()}<h2>开始前逐项确认</h2><p>筛查答案仅用于当前会话，不保存。未回答的项目不能跳过。</p>
-        ${screeningQuestions.map(q => `<fieldset class="screening-item"><legend>${esc(q.label)}</legend><p>${esc(q.help)}</p>
+        ${screeningQuestions.map(q => `<fieldset class="quick-screen__item"><legend>${esc(q.label)}</legend><p>${esc(q.help)}</p>
           ${[true, false].map(value => `<label><input type="radio" name="${q.id}" data-quick-screen="${q.id}" value="${value}" ${screening[q.id] === value ? "checked" : ""}>${value ? "是" : "否"}</label>`).join(" ")}</fieldset>`).join("")}
         <div role="status">${result.level === "halt" ? `<h2>${esc(result.title)}</h2><p>${esc(result.message)}</p><p>${esc(result.action)}</p>` : complete ? `<p>${esc(result.message)}</p>` : "请完成全部筛查。"}</div>
         ${result.level !== "halt" ? `<button class="btn btn--primary" data-quick-begin ${complete ? "" : "disabled"}>开始本次活动</button>` : ""}
         <a class="btn btn--secondary" href="index.html#quick">返回选择</a></section>`;
       main.querySelectorAll("[data-quick-screen]").forEach(input => input.addEventListener("change", () => {
-        screening[input.dataset.quickScreen] = input.value === "true"; render();
+        const key = input.dataset.quickScreen;
+        const value = input.value;
+        screening[key] = value === "true"; render();
+        main.querySelector(`[data-quick-screen="${key}"][value="${value}"]`)?.focus();
       }));
       main.querySelector("[data-quick-begin]")?.addEventListener("click", () => {
         if (!complete || evaluateSafety(screening).level !== "ok") return;

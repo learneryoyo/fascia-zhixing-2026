@@ -108,9 +108,9 @@
 
   function quickMarkup() {
     const { buildQuickSession, durationLabel, regions } = __M["services/quickSession"];
-    return `<section class="container section" id="quick"><h2>现在就动一下</h2>
+    return `<section class="container campus-quick" id="quick"><h2>现在就动一下</h2>
       <p>按完整动作的实际时长选择，进入后逐项完成筛查。不需要先建立计划。</p>
-      <div class="home-doors__grid">${Object.entries(regions).map(([id, name]) => {
+      <div class="campus-quick__options">${Object.entries(regions).map(([id, name]) => {
         const session = buildQuickSession(3, id);
         return `<div><h3>${name}</h3><p>${durationLabel(session.totalSeconds)} · 无器械</p>
           <a class="btn btn--secondary" href="practice.html?quick=1&minutes=3&region=${id}">选择${name}活动</a></div>`;

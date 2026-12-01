@@ -1,0 +1,18 @@
+/* 新功能独立样式，不覆盖原有页面规则。 */
+.campus-quick { padding-block: 32px; }
+.campus-quick > p { margin-block: 12px 20px; }
+.campus-quick__options { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+.campus-quick__options > div { padding-block: 20px; border-top: 1px solid var(--border); }
+.campus-quick__options p { margin-block: 8px 16px; }
+.quick-screen { max-width: 900px; padding-block: 28px 48px; }
+.quick-screen > p, .quick-screen > h2 { margin-block: 12px; }
+.quick-screen__item { min-width: 0; padding: 12px 16px; margin-block: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.quick-screen__item legend { font-weight: 600; padding-inline: 4px; }
+.quick-screen__item p { margin-bottom: 8px; color: var(--muted); }
+.quick-screen__item label { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px 10px 0; }
+#reminder-root { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+#reminder-root p { margin-block: 12px; }
+#reminder-root select { padding: 10px; max-width: 100%; }
+[data-week-review] h3 { margin-top: 16px; }
+[data-week-review] p { margin-block: 10px; }
+@media (max-width: 700px) { .campus-quick__options { grid-template-columns: 1fr; gap: 8px; } }

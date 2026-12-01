@@ -391,7 +391,9 @@ function buildInput(program) {
 function mount() {
   startPage("plan");
   setTitle("我的计划");
-  __M["services/reminder"].mountReminder(document.getElementById("reminder-root"));
+  const reminderHost = document.getElementById("reminder-root");
+  document.getElementById("main").insertAdjacentElement("afterend", reminderHost);
+  __M["services/reminder"].mountReminder(reminderHost);
 
   const main = document.getElementById("main");
 
