@@ -86,7 +86,7 @@
   ];
 
   const guessSourceIds = new Set(postureGuesses.map((item) => item.sourceId));
-  const otherNotes = postureEvidenceNotes.filter((item) => !guessSourceIds.has(item.sourceId));
+  const otherNotes = postureEvidenceNotes;
 
   // ---------- URL ----------
 
@@ -109,7 +109,7 @@
     params.set("scene", state.scene);
     if (state.pattern) params.set("pattern", state.pattern);
     try {
-      history.replaceState(null, "", `${window.location.pathname}?${params}`);
+      history.replaceState(null, "", `${window.location.pathname}?${params}${window.location.hash || ""}`);
     } catch {
       /* file:// 下浏览器禁止改写地址，忽略即可 */
     }
@@ -470,7 +470,7 @@
   function otherNumbersMarkup() {
     return `
       <details class="atlas-more">
-        <summary>其余 ${otherNotes.length} 个研究数字</summary>
+        <summary>研究数字与适用范围（${otherNotes.length} 条）</summary>
         <div class="atlas-more__list">
           ${otherNotes
             .map(
@@ -737,22 +737,56 @@
 
   function pageMarkup() {
     const pattern = selectedPattern();
-    return `
-      <div class="posture-page">
-        ${heroMarkup()}
-        <nav class="posture-steps" aria-label="页面步骤">
-          <div class="container posture-steps__inner">
-            <a class="posture-step" href="#atlas-current" data-step="atlas-current" aria-current="step"><span class="mono">01</span>现状</a>
-            <a class="posture-step" href="#atlas-link" data-step="atlas-link"><span class="mono">02</span>联动</a>
-            <a class="posture-step" href="#atlas-do" data-step="atlas-do"><span class="mono">03</span>动手</a>
-            <a class="posture-step" href="#atlas-check" data-step="atlas-check"><span class="mono">04</span>核查</a>
+    const layer = __M["data/articles"].articles.find(a => a.id === "art-fascia-layers");
+    return `<div class="posture-page merged-posture container">
+      <header class="merged-head"><p class="eyebrow">看见 · 看懂 · 动手 · 核查 · 随手问</p><h1>体态与筋膜</h1><p>点身体部位，读证据，做一次前后对照。${ReviewBadge()}</p><a href="library.html">打开资料库：文章与来源</a></header>
+      <nav class="posture-steps" aria-label="页面步骤"><div class="posture-steps__inner">${[["current","看见"],["link","看懂"],["do","动手"],["check","核查"],["ask","随手问"]].map(([id,label],i) => `<a class="posture-step" data-step="atlas-${id}" href="#atlas-${id}">${i+1}. ${label}</a>`).join("")}</div></nav>
+      <div class="merged-layout"><aside class="merged-model"><div data-workbench-map></div><p data-workbench-caption>${esc(pattern.name)}</p><p>BodyVista 肌肉与肌腱；没有筋膜与骨骼层。颜色仅为教学分组，不用于诊断。</p></aside>
+      <div class="merged-content">
+        <section class="posture-section" id="atlas-current"><h2>01 / 看见</h2>
+          <div class="merged-scenes" role="group" aria-label="选择生活场景">${postureGroups.map(group => `<button class="chip" data-stage-scene="${attr(group.id)}" aria-pressed="${group.id === state.scene}">${esc(group.label)}</button>`).join("")}</div>
+          <label>选择体态 <select data-pattern-select>${patternsByGroup(state.scene).map(p => `<option value="${attr(p.id)}" ${p.id === pattern.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></label>
+          <div data-stage-panel>${stageContent(pattern)}</div>
+          ${otherNumbersMarkup()}
+        </section>
+        <section class="posture-section" id="atlas-link"><h2>02 / 看懂</h2><h3>筋膜 60 秒读懂</h3>
+          <div class="fascia-brief">
+            <article><h4>三套定义</h4><p>教材狭义、组织学广义与原林的理论口径不同；先确定范围，再比较观点。作者框架不等于已证实的分类。</p><a href="article.html?id=art-fascia-three-definitions">读定义与出处</a></article>
+            <article><h4>组织层次</h4><p>${esc(layer?.summary || "")}</p><a href="article.html?id=art-fascia-layers">读层次与出处</a></article>
+            <article><h4>能做与不能做</h4><p>筋膜链可组织观察，不能用于个体诊断或证明“堵塞”；事实、作者理论与研究假设要分开。</p><a href="article.html?id=art-what-is-fascia">读概念与边界</a></article>
           </div>
-        </nav>
-        ${currentSectionMarkup(pattern)}
-        ${linkSectionMarkup(pattern)}
-        ${actionSectionMarkup(pattern)}
-        ${verifyMarkup()}
-      </div>`;
+          <details><summary>当前体态的联动与经线</summary><div data-link-card></div></details>
+        </section>
+        <section class="posture-section" id="atlas-do"><h2>03 / 动手</h2><p>30 秒前后对照，再按感受选择是否进入跟练。复测结果本身不保存。</p>
+          <details data-retest-details><summary>展开 30 秒复测 · <span data-action-title>${esc(pattern.name)}</span></summary><p data-action-subject>${esc(pattern.check)}</p><div class="retest" data-retest-root>${retestMarkup(subjectFor(pattern), RETEST_INITIAL)}</div></details>
+        </section>
+        <section class="posture-section" id="atlas-check"><h2>04 / 核查</h2>
+          <details><summary>筋膜说法核查：${__M["data/posture"].fasciaMyths.length} 条常见说法，逐条给结论</summary><div data-merged-myths></div></details>
+          <details><summary>体态研究来源与原有误区</summary>${mythsMarkup()}${sourceListMarkup(citedSourceIds)}</details>
+          <a href="library.html?tab=sources">在资料库核对来源</a>
+        </section>
+        <section class="posture-section" id="atlas-ask"><h2>05 / 随手问</h2><div data-knowledge-root></div></section>
+      </div></div></div>`;
+  }
+
+  function bindMergedMyths() {
+    const host = document.querySelector("[data-merged-myths]");
+    if (!host) return;
+    const state = { gunView: "back", gunZone: "neck-back", mythTag: "all", mythOpen: "" };
+    const { mythsMarkup, bindMyths } = __M["components/fascia-myths"];
+    function paint(focus) {
+      const wasOpen = host.querySelector("[data-gun-details]")?.open;
+      host.innerHTML = mythsMarkup(state);
+      if (wasOpen) host.querySelector("[data-gun-details]").open = true;
+      bindMyths(host, {
+        onView(view) { state.gunView = view; paint(`[data-gun-view="${view}"]`); },
+        onZone(id) { state.gunZone = id; paint(`[data-zone="${id}"]`); },
+        onTag(tag) { state.mythTag = tag; paint(`[data-myth-tag="${tag}"]`); },
+        onToggle(id) { state.mythOpen = state.mythOpen === id ? "" : id; paint(`[data-myth-open="${id}"]`); }
+      });
+      if (focus) host.querySelector(focus)?.focus();
+    }
+    paint();
   }
 
   // ---------- paint ----------
@@ -806,7 +840,7 @@
     if (lastWorkbenchId === id) return;
     lastWorkbenchId = id;
     const pattern = postureById(id) || selectedPattern();
-    paintMap(document.querySelector("[data-workbench-map]"), pattern, "posture-workbench", 1.45);
+    paintMap(document.querySelector("[data-workbench-map]"), pattern, "posture", 1.35);
     const caption = document.querySelector("[data-workbench-caption]");
     if (caption) {
       caption.textContent = state.previewId ? `${pattern.name} · 预览` : pattern.name;
@@ -842,6 +876,11 @@
   function renderRows() {
     const host = document.querySelector("[data-pattern-list]");
     if (host) host.innerHTML = rowsMarkup();
+    const select = document.querySelector("[data-pattern-select]");
+    if (select) {
+      select.innerHTML = patternsByGroup(state.scene).map(p => `<option value="${attr(p.id)}" ${p.id === state.selectedId ? "selected" : ""}>${esc(p.name)}</option>`).join("");
+      select.value = state.selectedId;
+    }
     bindRows();
     paintRowsActive();
   }
@@ -886,6 +925,8 @@
     const pattern = postureById(id);
     if (!pattern) return;
     state.selectedId = pattern.id;
+    const select = document.querySelector("[data-pattern-select]");
+    if (select) select.value = pattern.id;
     state.previewId = "";
     if (pattern.group !== state.scene) {
       state.scene = pattern.group;
@@ -905,6 +946,8 @@
     if (!pattern) return;
     state.scene = scene;
     state.selectedId = pattern.id;
+    const select = document.querySelector("[data-pattern-select]");
+    if (select) select.value = pattern.id;
     state.previewId = "";
     state.stageTab = "current";
     state.pattern = "";
@@ -934,6 +977,8 @@
   function startRetest() {
     const pattern = selectedPattern();
     retest?.setSubject(subjectFor(pattern));
+    const details = document.querySelector("[data-retest-details]");
+    if (details) details.open = true;
     document.getElementById("atlas-do")?.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => {
       document.querySelector('.retest [data-retest-choice="before"]')?.focus({ preventScroll: true });
@@ -1231,7 +1276,7 @@
 
   function mount() {
     startPage("posture");
-    setTitle("久坐体态：现状、机制与可做的调整");
+    setTitle("体态与筋膜");
     readUrl();
 
     const main = document.getElementById("main");
@@ -1242,6 +1287,9 @@
       subject: subjectFor(selectedPattern()),
     });
 
+    main.querySelector("[data-pattern-select]")?.addEventListener("change", event => setSelected(event.target.value));
+    bindMergedMyths();
+    __M["components/knowledge-cards"].mountKnowledge(main.querySelector("[data-knowledge-root]"));
     bindSceneChips();
     bindStageTabs();
     bindRows();
@@ -1256,8 +1304,10 @@
     paintAction();
     paintCheck();
 
-    if (state.pattern) {
-      openPattern(state.pattern, { syncUrl: false });
+    const hash = window.location?.hash;
+    if (["#atlas-current", "#atlas-link", "#atlas-do", "#atlas-check", "#atlas-ask"].includes(hash)) {
+      if (hash === "#atlas-check") { const details = main.querySelector("#atlas-check > details"); if (details) details.open = true; }
+      document.getElementById(hash.slice(1))?.scrollIntoView?.();
     }
   }
 

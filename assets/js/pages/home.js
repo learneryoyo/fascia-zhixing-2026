@@ -2,24 +2,8 @@
 (function () {
   const { startPage } = __M["page"];
   const { icon } = __M["icons"];
-  const { bodyMapMarkup, bindBodyMap } = __M["components/body-map"];
+  const { storyMarkup, bindDepth } = __M["components/comic-story"];
   const { attr, esc } = __M["ui"];
-  const { postureRegionMap } = __M["data/posture-atlas"];
-
-  /**
-   * 首页结构只有三块：英雄区（真实模型 + 一个主按钮）、三个入口、一行小链接。
-   * 体态细节、复测、误区、学习路径都在各自的页面里，首页不复制。
-   */
-
-  const HERO_SCALE = 1.38;
-
-  const POSTER = {
-    src: "assets/img/home-bodyvista-poster.webp",
-    width: 800,
-    height: 1000,
-    alt: "BodyVista 三维肌肉模型背面观：颈肩、躯干与下肢的肌肉与肌腱。",
-    priority: true,
-  };
 
   const DOORS = [
     {
@@ -40,51 +24,10 @@
   ];
 
   const MORE_LINKS = [
-    { href: "comic.html", label: "漫画入门" },
     { href: "explore.html", label: "身体探索" },
     { href: "exercises.html", label: "练习中心" },
     { href: "plan.html", label: "我的计划" },
   ];
-
-  function heroMarkup() {
-    return `
-      <section class="home-hero">
-        <div class="container home-hero__grid">
-          <div class="home-hero__copy">
-            <p class="eyebrow">校园久坐学习伴侣</p>
-            <h1 class="home-hero__title">每天坐几小时学习，你的肩颈和腰髋在承受什么？</h1>
-            <p class="home-hero__lead">
-              为久坐学习的大学生做的体态自查工具。点三维人体上的部位，看研究怎么说、筋膜怎么联动，再做一次 30 秒前后对照。
-            </p>
-            <div class="home-hero__actions">
-              <a class="btn btn--primary btn--lg" href="posture.html">
-                打开久坐体态地图${icon("ArrowRight", 17)}
-              </a>
-            </div>
-            <p class="home-hero__note">演示内容，待专业审核；不诊断，不打分，不承诺疗效。</p>
-          </div>
-
-          <div class="home-hero__stage">
-            <div class="home-hero__stage-head">
-              <span class="mono">三维人体模型</span>
-              <span class="home-hero__live">
-                <span class="home-hero__dot" aria-hidden="true"></span>可拖动
-              </span>
-            </div>
-            <div class="home-hero__map" data-home-map>
-              ${bodyMapMarkup({
-                slot: "home",
-                view: "back",
-                scale: HERO_SCALE,
-                poster: POSTER,
-                hint: "拖动旋转 · 滚轮或双指缩放",
-              })}
-            </div>
-            <p class="home-hero__stage-foot">点身体上的部位，进入该部位的体态说明。</p>
-          </div>
-        </div>
-      </section>`;
-  }
 
   function doorsMarkup() {
     return `
@@ -134,34 +77,8 @@
     startPage("home");
 
     const main = document.getElementById("main");
-    main.innerHTML = heroMarkup() + doorsMarkup() + quickMarkup() + moreMarkup();
-
-    const host = main.querySelector("[data-home-map]");
-
-    // 点身体部位 → 进入体态页对应的体态，首页不再复制一套体态内容。
-    const openPattern = (regionId) => {
-      const patternId = postureRegionMap?.[regionId];
-      if (!patternId) return;
-      const target = `posture.html?pattern=${encodeURIComponent(patternId)}`;
-      try {
-        window.location.href = target;
-      } catch (error) {
-        /* 没有 location 的环境（例如测试桩）直接忽略 */
-      }
-    };
-
-    // 文字与海报先出，模型等首屏空闲后再加载，避免 7 MB 数据阻塞首帧。
-    const schedule =
-      typeof window.requestIdleCallback === "function"
-        ? (fn) => window.requestIdleCallback(fn, { timeout: 1500 })
-        : typeof setTimeout === "function"
-          ? (fn) => setTimeout(fn, 200)
-          : (fn) => fn();
-
-    schedule(() => {
-      if (!host) return;
-      bindBodyMap(host, { onSelectRegion: openPattern });
-    });
+    main.innerHTML = storyMarkup() + doorsMarkup() + quickMarkup() + moreMarkup();
+    bindDepth(main);
   }
 
   mount();

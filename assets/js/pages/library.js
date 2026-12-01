@@ -1,40 +1,31 @@
 /* pages/library —— 经典脚本版本（由 ES Module 转换，供 file:// 直接打开） */
 (function () {
-  const { startPage } = __M["page"];
+  const { startPage, setTitle } = __M["page"];
   const { icon } = __M["icons"];
   const { articleRowMarkup } = __M["components/cards"];
-  const { sourceMetaMarkup, sourceListMarkup } = __M["components/sources"];
+  const { sourceMetaMarkup } = __M["components/sources"];
   const { openSideSheet } = __M["components/dialogs"];
   const { attr, esc } = __M["ui"];
-  const { articles, cultureTags, regions, sources, ALL_ARTICLE_TYPES, ALL_DIFFICULTIES, articleById, regionById } = __M["data/index"];
-  const { postureProfiles } = __M["data/posture"];
-  const { bindMyths, mythsMarkup } = __M["components/fascia-myths"];
+  const { articles, cultureTags, regions, sources, ALL_ARTICLE_TYPES, ALL_DIFFICULTIES, regionById } = __M["data/index"];
   const { searchArticles } = __M["services/search"];
-  const { askKnowledge, suggestedQuestions } = __M["services/qaService"];
 
 /**
  * Knowledge library.
  *
- * Four tabs — topics, articles, sources, and a scripted Q&A demo. Filters and
+ * Two tabs — articles and sources. Filters and
  * the search term live in the query string so results are shareable.
  */
 
-const TAB_IDS = ["topics", "myths", "articles", "sources", "ask"];
+const TAB_IDS = ["articles", "sources"];
 
 const state = {
-  tab: "topics",
+  tab: "articles",
   q: "",
   searchValue: "",
   region: "",
   type: "",
   difficulty: "",
   culture: "",
-  asked: "",
-  result: null,
-  gunView: "back",
-  gunZone: "neck-back",
-  mythTag: "all",
-  mythOpen: "",
 };
 
 function readUrl() {
@@ -42,7 +33,7 @@ function readUrl() {
   state.q = params.get("q") ?? "";
   state.searchValue = state.q;
   const tab = params.get("tab");
-  state.tab = TAB_IDS.includes(tab) ? tab : state.q ? "articles" : "topics";
+  state.tab = TAB_IDS.includes(tab) ? tab : "articles";
   state.region = params.get("region") ?? "";
   state.type = params.get("type") ?? "";
   state.difficulty = params.get("difficulty") ?? "";
@@ -129,86 +120,6 @@ function filterPanelMarkup() {
       <button type="button" class="btn btn--secondary btn--block btn--sm" data-clear-filters>
         清除全部条件
       </button>
-    </div>`;
-}
-
-function topicsMarkup() {
-  const topics = postureProfiles.map((profile, index) => ({
-    index: String(index + 1).padStart(2, "0"),
-    title: profile.name,
-    description: `${profile.scene}。常见酸痛在${profile.longSide.label}，可先看${profile.shortSide.label}。`,
-    href: `explore.html?posture=${profile.id}&mode=chain`,
-    articles: profile.exerciseIds.length,
-    extra: "进入张力链",
-    color: "var(--primary)",
-  }));
-  topics.push(
-    {
-      index: "05",
-      title: "久坐体态：10 种常见模式与调整",
-      description: "从头前伸、圆肩到塌坐、手机颈，按生活场景查看研究数据、调整顺序和就医边界。",
-      href: "posture.html",
-      articles: 10,
-      extra: "进入久坐体态",
-      color: "var(--primary)",
-    },
-    {
-      index: "06",
-      title: "筋膜是什么，以及哪些说法先别信",
-      description: "先读概念，再看筋膜枪红绿灯和常见误区。颜色不是健康评分。",
-      href: "library.html?tab=myths",
-      articles: 2,
-      extra: "打开辟谣",
-      color: "var(--warm)",
-    },
-    {
-      index: "07",
-      title: "筋膜基础",
-      description: "从三套筋膜定义开始，了解组织层次、日常活动和证据判断。",
-      href: "article.html?id=art-fascia-three-definitions",
-      articles: 4,
-      extra: "浏览文章",
-      color: "var(--muted)",
-    },
-    {
-      index: "08",
-      title: "十二条经线图谱",
-      description: "沿着车站认识肌筋膜经线，查看久坐关联、动作建议与出处。",
-      href: "lines.html",
-      articles: 12,
-      extra: "查看经线图谱",
-      color: "var(--primary)",
-    },
-  );
-
-  return `
-    <div class="topics-view">
-      <div class="topics-intro">
-        <div class="demo-notice demo-notice--compact">
-          ${icon("Info", 16)}
-          <p>原型中的知识与练习均为<strong>演示内容，待专业审核</strong>。不用于诊断，也不承诺疗效。</p>
-        </div>
-        <p>专题从久坐学生的场景进入。每张卡片说明常见酸痛侧和可以先放松的一侧，再连到三维模型和练习。</p>
-      </div>
-      <div class="topic-grid">
-        ${topics
-          .map(
-            (topic) => `
-          <a class="topic-card" href="${attr(topic.href)}">
-            <div class="topic-card__head">
-              <span class="topic-card__index">${esc(topic.index)}</span>
-              <span class="topic-card__line" style="background:${attr(topic.color)}" aria-hidden="true"></span>
-              ${icon("ArrowRight", 17)}
-            </div>
-            <h2>${esc(topic.title)}</h2>
-            <p>${esc(topic.description)}</p>
-            <div class="topic-card__foot">
-              <span>${esc(topic.extra)}</span>
-            </div>
-          </a>`,
-          )
-          .join("")}
-      </div>
     </div>`;
 }
 
@@ -314,115 +225,16 @@ function sourcesMarkup() {
     </div>`;
 }
 
-function askMarkup() {
-  const result = state.result;
-
-  const answer = !result
-    ? `<div class="ask-answer__idle">
-         <span class="mono">DEMO QA</span>
-         <p>选择一个示例问题，或输入关于筋膜、肩颈、胸背、髋部与练习的问题。</p>
-       </div>`
-    : !result.matched
-      ? `<div class="ask-answer__block">
-          <span class="badge badge--warm">演示问答 · 未覆盖</span>
-          <h3>暂时没有覆盖「${esc(state.asked)}」</h3>
-          <p>${esc(result.message)}</p>
-          ${
-            result.suggestions.length
-              ? `<div class="ask-suggestions">
-                  <span>可以试试：</span>
-                  ${result.suggestions
-                    .map(
-                      (entry) =>
-                        `<button type="button" class="chip" data-ask="${attr(entry.question)}">${esc(
-                          entry.question,
-                        )}</button>`,
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-        </div>`
-      : `<div class="ask-answer__block">
-          <div class="ask-answer__head">
-            <span class="badge badge--warm">演示问答</span>
-            <span class="muted">预置内容 · 待专业审核</span>
-          </div>
-          <h3>${esc(result.entry.question)}</h3>
-          <p>${esc(result.entry.answer)}</p>
-          ${
-            result.entry.flags
-              ? `<div class="ask-flags">${result.entry.flags
-                  .map((flag) => `<span>${esc(flag)}</span>`)
-                  .join("")}</div>`
-              : ""
-          }
-          <div class="ask-links">
-            <h4>关联文章</h4>
-            ${result.entry.articleIds
-              .map(articleById)
-              .filter(Boolean)
-              .map(
-                (article) =>
-                  `<a class="inline-link" href="article.html?id=${attr(article.id)}">${esc(
-                    article.title,
-                  )}${icon("ArrowRight", 14)}</a>`,
-              )
-              .join("")}
-          </div>
-          <details class="ask-sources">
-            <summary>查看来源（${result.entry.sourceIds.length} 条书目）</summary>
-            ${sourceListMarkup(result.entry.sourceIds)}
-          </details>
-        </div>`;
-
-  return `
-    <div class="ask-layout">
-      <div class="ask-intro">
-        <span class="eyebrow">ASK / 演示问答</span>
-        <h2>问知识</h2>
-        <p>
-          用有限的预置问答覆盖常见概念问题。没有接入真实 AI，也没有把预置回复包装成通用问答。
-          未覆盖的问题会明确说明，并给出可继续阅读的文章。
-        </p>
-        <div class="ask-examples">
-          <span class="ask-examples__label">示例问题</span>
-          ${suggestedQuestions
-            .map(
-              (entry) => `
-            <button type="button" class="ask-example" data-ask="${attr(entry.question)}">
-              ${esc(entry.question)}${icon("ArrowRight", 14)}
-            </button>`,
-            )
-            .join("")}
-        </div>
-        <div class="ask-note">
-          ${icon("ShieldCheck", 16)}
-          <p>回答不用于诊断。涉及新发麻木、无力、胸痛或大小便功能变化时，应优先联系当地医疗服务。</p>
-        </div>
-      </div>
-
-      <div class="ask-main">
-        <form class="ask-form" data-ask-form>
-          <label class="field">
-            <span class="field__label">输入你的问题</span>
-            <div class="search-field">
-              ${icon("MessageSquare", 17)}
-              <input name="q" value="${attr(state.searchValue)}"
-                     placeholder="例如：肩颈紧是不是筋膜粘连？" />
-            </div>
-          </label>
-          <button type="submit" class="btn btn--primary">提问</button>
-        </form>
-        <div class="ask-answer" aria-live="polite" data-ask-answer>${answer}</div>
-      </div>
-    </div>`;
-}
-
 // ---------- mount ----------
 
 function mount() {
+  const legacyTab = new URLSearchParams(window.location?.search || "").get("tab");
+  if (["myths", "ask", "topics"].includes(legacyTab)) {
+    window.location.replace(`posture.html#${legacyTab === "ask" ? "atlas-ask" : legacyTab === "myths" ? "atlas-check" : "atlas-link"}`);
+    return;
+  }
   startPage("library");
+  setTitle("资料库");
   readUrl();
 
   const main = document.getElementById("main");
@@ -436,11 +248,8 @@ function mount() {
     });
 
     const tabBody = {
-      topics: topicsMarkup(),
-      myths: mythsMarkup(state),
       articles: articlesMarkup(),
       sources: sourcesMarkup(),
-      ask: askMarkup(),
     }[state.tab];
 
     main.innerHTML = `
@@ -448,9 +257,9 @@ function mount() {
         <div class="container">
           <div class="library-head">
             <div>
-              <span class="eyebrow">LIBRARY / 久坐与筋膜</span>
-              <h1>筋膜科普</h1>
-              <p>从学生体态场景读起，也可以先看筋膜枪哪里不能打。阅读时留意来源状态和“待专业审核”。</p>
+              <span class="eyebrow">LIBRARY / 文章与来源</span>
+              <h1>资料库</h1>
+              <p>查找文章与来源，阅读时留意适用范围和审核状态。<a href="posture.html">返回体态与筋膜</a></p>
             </div>
             <div class="library-head__meta">
               <span>${icon("BookOpen", 15)}${articles.length} 篇文章</span>
@@ -478,11 +287,8 @@ function mount() {
 
           <div class="tabs" role="tablist" aria-label="知识库内容">
             ${[
-              { id: "topics", label: "专题" },
-              { id: "myths", label: "辟谣" },
               { id: "articles", label: "文章", count: result.items.length },
               { id: "sources", label: "来源", count: sources.length },
-              { id: "ask", label: "问知识" },
             ]
               .map(
                 (tab) => `
@@ -503,31 +309,7 @@ function mount() {
       </div>`;
 
     bind();
-    if (state.tab === "myths") {
-      bindMyths(main.querySelector("[data-myths]"), {
-        onView: (view) => {
-          state.gunView = view;
-          const zone = __M["data/posture"].gunZones.find((item) => item.view === view);
-          state.gunZone = zone ? zone.id : state.gunZone;
-          paint();
-        },
-        onZone: (id) => {
-          const zone = __M["data/posture"].gunZoneById(id);
-          if (!zone) return;
-          state.gunZone = id;
-          state.gunView = zone.view;
-          paint();
-        },
-        onTag: (tag) => {
-          state.mythTag = tag;
-          paint();
-        },
-        onToggle: (id) => {
-          state.mythOpen = state.mythOpen === id ? "" : id;
-          paint();
-        },
-      });
-    }
+
   };
 
   function bind() {
@@ -654,24 +436,7 @@ function mount() {
       panel?.querySelector("[data-sheet-done]")?.addEventListener("click", () => sheet.close());
     });
 
-    // 问知识
-    const ask = (question) => {
-      const trimmed = String(question ?? "").trim();
-      state.asked = trimmed;
-      state.searchValue = trimmed;
-      state.result = askKnowledge(trimmed);
-      paint();
-      main.querySelector("[data-ask-answer]")?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    };
 
-    main.querySelectorAll("[data-ask]").forEach((button) => {
-      button.addEventListener("click", () => ask(button.dataset.ask));
-    });
-
-    main.querySelector("[data-ask-form]")?.addEventListener("submit", (event) => {
-      event.preventDefault();
-      ask(new FormData(event.currentTarget).get("q"));
-    });
   }
 
   paint();

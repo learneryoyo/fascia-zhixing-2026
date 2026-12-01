@@ -40,6 +40,9 @@ const load = (file) => vm.runInContext(read(file), context, { filename: file });
 // 下面的断言要校验全部内容数据，所以在这里显式列出，不再依赖 index.html 的脚本清单——
 // 否则精简首页会把测试一起拆掉。
 const CONTENT = [
+  "assets/js/data/regions.js",
+  "assets/js/data/structures.js",
+  "assets/js/data/posture-atlas.js",
   'assets/js/components/culture-media.js',
   'assets/js/components/exercise-figure.js',
   'assets/js/services/search.js',
@@ -81,19 +84,15 @@ function nodeFor(owner, dataset) {
 }
 assert.equal(main.writes, 1, 'home paints the page once');
 const homeMarkup = main.innerHTML;
-assert.equal((homeMarkup.match(/data-body-slot="home"/g) || []).length, 1, 'one hero model host');
-assert.ok(!homeMarkup.includes('data-region-map'), 'home no longer owns a delegated region host');
-assert.ok(!homeMarkup.includes('data-retest-root'), 'home no longer embeds the shared retest');
-assert.ok(homeMarkup.includes('assets/img/home-bodyvista-poster.webp'), 'hero ships the poster image');
-assert.ok(homeMarkup.includes('image-credits.html#bodyvista'), 'model attribution is present');
-assert.equal((homeMarkup.match(/class="home-door"/g) || []).length, 3, 'three entry doors');
-
-context.window.location = { href: '' };
-const homeMap = main.querySelector('[data-home-map]');
-homeMap.dispatch('click', nodeFor(homeMap, { region: 'shoulder-neck' }));
-assert.equal(context.window.location.href, 'posture.html?pattern=forward-head', 'body part opens the posture page');
-assert.equal(main.writes, 1, 'selecting a body part does not repaint the page');
-assert.equal(homeMap.events.click.size, 1, 'single delegated listener on the model host');
+// 面板组件输出的是无值的 data-panel（<article data-panel data-depth=...>），
+// 所以按属性名边界计数，别再要求等号。
+assert.equal((homeMarkup.match(/data-panel(?=[\s>=])/g) || []).length, 9, 'homepage shows nine comic panels');
+assert.ok(homeMarkup.includes('master-cross-section.webp'), 'homepage shows skin structure');
+assert.ok(homeMarkup.includes('data-depth-gauge'), 'homepage has linked depth gauge');
+assert.ok(!homeMarkup.includes('data-body-slot'), 'homepage uses comic rather than muscle model');
+assert.ok(!homeMarkup.includes('data-retest-root'), 'retest remains on posture page');
+assert.equal((homeMarkup.match(/class="home-door"/g) || []).length, 3);
+assert.ok(homeMarkup.includes('id="quick"'), 'reminder quick link remains reachable');
 
 // The SVG can be replaced during activation; focus follows the replacement.
 const focusHost = new Host();
@@ -257,6 +256,13 @@ for (const html of ['index.html', 'posture.html', 'culture.html', 'culture-wuxin
     const pageImages = html === 'culture-wuxing.html' ? pageMain.querySelector('[data-stage-photo]').innerHTML : pageMain.innerHTML;
     assert.ok(pageImages.includes('<img'), `${html} renders local photographs`);
   }
+  if (html === 'posture.html') {
+    assert.equal((pageMain.innerHTML.match(/data-workbench-map/g) || []).length, 1);
+    assert.ok(!pageMain.innerHTML.includes('data-stage-map'), 'merged page has no second model host');
+    assert.equal((pageMain.innerHTML.match(/data-step="/g) || []).length, 5);
+    assert.ok(pageMain.innerHTML.includes('data-knowledge-root'));
+    assert.ok(pageMain.innerHTML.includes('library.html'));
+  }
   if (html === 'culture-wuxing.html') {
     const host = pageMain.querySelector('[data-diagram]');
     host.dispatch('click', nodeFor(host, { wuxing: 'shui' }));
@@ -288,7 +294,7 @@ for (const html of ['index.html', 'posture.html', 'culture.html', 'culture-wuxin
     assert.ok(!/第\s*\d+\s*页/.test(maps), 'maps page has no page-number locators');
   }
 }
-console.log('PASS: JS syntax, single-paint home page, body-part navigation, keyboard focus, data references, culture search, restricted storage, culture hub rendering.');
+console.log('PASS: JS syntax, single-paint comic home page, depth gauge, keyboard focus, data references, culture search, restricted storage, culture hub rendering.');
 console.log('PASS: five independent HTML bootstraps and selected-element photograph updates.');
 console.log('PASS: jingjin data integrity, classic locator format, banned operation wording, viewed-posture storage and timer.');
 console.log('DOM stub only: browser layout, touch and animation feel still require visual verification.');
@@ -334,3 +340,21 @@ assert.equal(week.count,1); assert.equal(week.seconds,90); assert.equal(week.qui
 assert.equal(week.feelings.same,1); assert.equal(week.statuses.ended_early,1);
 assert.equal(summarize([],monday).count,0);
 console.log('PASS: local Monday/Sunday boundaries and weekly counts.');
+
+// Random cards: a full bag before repeats, including the round boundary.
+load('assets/js/components/knowledge-cards.js');
+const knowledge = context.__M['components/knowledge-cards'];
+assert.equal(knowledge.questions.filter(q=>q.id.startsWith('myth-')).length, postureData.fasciaMyths.length);
+assert.ok(knowledge.poolFor('all').every(q=>q.category!=='classic'));
+assert.ok(knowledge.poolFor('classic').length>0);
+for (const category of ['all','fascia','safety','classic']) {
+ const pool=knowledge.poolFor(category), bag=knowledge.createBag(pool,()=>0.4);
+ const first=Array.from({length:pool.length},()=>bag.next());
+ assert.equal(new Set(first.map(x=>x.entry.id)).size,pool.length);
+ assert.equal(first[0].position,1);assert.equal(first.at(-1).position,pool.length);
+ const second=bag.next();assert.notEqual(second.entry.id,first.at(-1).entry.id);
+ assert.equal(second.position,1);
+}
+assert.equal(knowledge.createBag([]).next(),null);
+assert.equal(knowledge.createBag([{id:'only'}]).next().entry.id,'only');
+console.log('PASS: question categories, derived myths, shuffle bag and round boundary.');

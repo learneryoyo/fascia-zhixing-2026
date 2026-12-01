@@ -93,7 +93,7 @@
         <p>${esc(zone.why)}</p>
         <h4>常见用法</h4>
         <p>${esc(zone.mistake)}</p>
-        <h4>可以换成</h4>
+        <h4>更稳妥的做法</h4>
         <p>${esc(zone.instead)}</p>
         ${
           zone.exerciseId
@@ -109,7 +109,7 @@
     return `
       <div class="myth-block">
         <div class="myth-block__head">
-          <h3>这些说法可以先放一放</h3>
+          <h3>筋膜说法核查：${fasciaMyths.length} 条常见说法，逐条给结论</h3><p>明确警告：提示风险；过度简化：省略条件；证据不足：尚不能支持；科学边界：不能越过适用范围。</p>
           <div class="myth-tags" role="group" aria-label="按主题筛选说法">
             ${MYTH_TAGS.map(
               (item) => `
@@ -134,7 +134,7 @@
                   open
                     ? `<div class="myth-card__body">
                         <p>${esc(item.why)}</p>
-                        <p><b>可以换成</b> ${esc(item.instead)}</p>
+                        <p><b>更稳妥的做法</b> ${esc(item.instead)}</p>
                         <footer class="myth-card__sources">
                           ${citationListMarkup(item.citations)}
                           <p class="muted">书内观点与证据边界：临床假说、操作经验和机制解释不等于已证实的疗效指南。</p>
@@ -158,14 +158,11 @@
     const zone = gunZones.find((item) => item.id === gunZone && item.view === gunView) || gunZones.find((item) => item.view === gunView);
     return `
       <section class="myths-view" data-myths>
-        <div class="myths-intro">
-          <p>颜色只表示使用时要不要躲开，不表示你的身体好坏。红区不要用筋膜枪直接打。出现麻木、刺痛或症状加重时停下来。</p>
-        </div>
-        <div class="gun-layout">
-          ${gunMapMarkup(gunView, zone?.id || "")}
-          ${zonePanelMarkup(zone)}
-        </div>
         ${mythCardsMarkup(mythTag, mythOpen)}
+        <details data-gun-details><summary>筋膜枪分区图与使用边界</summary>
+          <p>颜色只表示使用边界，不表示身体好坏。出现麻木、刺痛或症状加重时停下来。</p>
+          <div class="gun-layout">${gunMapMarkup(gunView, zone?.id || "")}${zonePanelMarkup(zone)}</div>
+        </details>
       </section>`;
   }
 

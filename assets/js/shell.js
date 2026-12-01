@@ -12,21 +12,19 @@
  */
 
 const desktopNav = [
-  { id: "posture", href: "posture.html", label: "久坐体态" },
+  { id: "posture", href: "posture.html", label: "体态与筋膜" },
   { id: "explore", href: "explore.html", label: "身体探索" },
-  { id: "library", href: "library.html", label: "筋膜科普" },
   { id: "culture", href: "culture.html", label: "东方动养" },
   { id: "exercises", href: "exercises.html", label: "练习中心" },
   { id: "plan", href: "plan.html", label: "我的计划" },
 ];
 
 const mobileNav = [
-  { id: "home", href: "index.html", label: "首页", icon: "Home" },
-  { id: "posture", href: "posture.html", label: "体态", icon: "List" },
-  { id: "explore", href: "explore.html", label: "身体", icon: "Compass" },
-  { id: "library", href: "library.html", label: "科普", icon: "BookOpen" },
-  { id: "exercises", href: "exercises.html", label: "练习", icon: "Dumbbell" },
-  { id: "plan", href: "plan.html", label: "我的", icon: "UserRound" },
+  { id: "posture", href: "posture.html", label: "体态与筋膜", icon: "List" },
+  { id: "explore", href: "explore.html", label: "身体探索", icon: "Compass" },
+  { id: "culture", href: "culture.html", label: "东方动养", icon: "BookOpen" },
+  { id: "exercises", href: "exercises.html", label: "练习中心", icon: "Dumbbell" },
+  { id: "plan", href: "plan.html", label: "我的计划", icon: "UserRound" },
 ];
 
 const HINTS = ["头前伸", "圆肩", "筋膜枪", "久坐"];
@@ -108,9 +106,9 @@ function footerMarkup() {
           </div>
           <div>
             <h3>使用</h3>
-            <a href="${root()}posture.html">久坐体态</a>
+            <a href="${root()}posture.html">体态与筋膜</a>
             <a href="${root()}explore.html">身体探索</a>
-            <a href="${root()}library.html">筋膜科普</a>
+            <a href="${root()}library.html">资料库</a>
             <a href="${root()}exercises.html">练习中心</a>
           </div>
           <div>

@@ -491,7 +491,7 @@ function planMarkup(match, preferences) {
       ${DemoNotice()}
       <div class="result-foot">
         <a class="inline-link" href="exercises.html">先看看其他练习${icon("ArrowRight", 14)}</a>
-        <a class="inline-link" href="library.html?tab=ask">不确定是否适合？问知识${icon("ArrowRight", 14)}</a>
+        <a class="inline-link" href="posture.html#atlas-ask">阅读练习与安全问答${icon("ArrowRight", 14)}</a>
       </div>
     </div>`;
 }
